@@ -17,6 +17,10 @@ combined fact through one protocol or verify tolerance of all legal skew,
 including loss of same-cycle alignment. Add only project-approved synchronizer
 attributes required by the flow.
 
+Name the synchronizer stages from the receiving module's input and count them
+in the receiving clock domain. The source domain's delay and the receiving
+domain's synchronizer are separate register chains.
+
 ## Reset Domains
 
 - Follow the project reset architecture. Use asynchronous assertion only
@@ -46,11 +50,11 @@ domain from the synchronized write Gray pointer. Handle minimum-depth slices
 without invalid part-selects.
 
 ```text
-w_push_fire = w_en && !w_full
-r_pop_fire  = r_en && !r_empty
+w_push_evt = w_en && !w_full
+r_pop_evt  = r_en && !r_empty
 ```
 
-Write memory only on `w_push_fire`. Advance each local pointer only on its
+Write memory only on `w_push_evt`. Advance each local pointer only on its
 corresponding event during normal operation.
 Specify registered-on-pop, fall-through, or combinational read behavior.
 Use the target's dual-clock RAM model or inference rules for payload. Verify

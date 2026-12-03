@@ -11,30 +11,30 @@ calls for a register.
 
 Name intermediates that are useful in a waveform. For example, select the
 terminal count in `tx_last`, compare it with the counter in `tx_elapsed`,
-and combine that fact with phase ownership to derive `tx_done_fire`. Keep
+and combine that fact with phase ownership to derive `tx_done_evt`. Keep
 LFSR, CRC, parity, and lookup equations compact when individual terms have no
 timing identity.
 
 ## Packed Event Structs
 
 Use a packed struct when many parallel current-cycle events share one scope,
-lifetime, and derivation flow. Name the container `<scope>_evt` and omit that
+lifetime, and derivation flow. Name the container `<scope>_evts` and omit that
 scope from its fields. Give it one combinational owner and a complete default.
 
 ```systemverilog
 typedef struct packed {
-  logic enter_fire;
-  logic done_fire;
-  logic clr_fire;
-} lp_evt_t;
+  logic enter_evt;
+  logic done_evt;
+  logic clr_evt;
+} lp_evts_t;
 
-lp_evt_t rx_evt;
+lp_evts_t rx_evts;
 
 always_comb begin
-  rx_evt = '0;
-  rx_evt.enter_fire = rx_req && rx_rdy;
-  rx_evt.done_fire  = rx_on && rx_done;
-  rx_evt.clr_fire   = flow_kill || rx_evt.done_fire;
+  rx_evts = '0;
+  rx_evts.enter_evt = rx_req && rx_rdy;
+  rx_evts.done_evt  = rx_on && rx_done;
+  rx_evts.clr_evt   = flow_kill || rx_evts.done_evt;
 end
 ```
 
