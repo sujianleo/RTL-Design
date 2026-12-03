@@ -15,8 +15,7 @@ _________|    |___________|    |___________|    |____________________
 
 <p align="center">
   <a href="#use">Use</a> ·
-  <a href="references/naming.md">Naming</a> ·
-  <a href="#reference-example">Reference example</a>
+  <a href="references/naming.md">Naming</a>
 </p>
 
 `rtl-design` is a Codex skill for designing, debugging, reviewing, and
@@ -41,24 +40,3 @@ Use $rtl-design to review this SystemVerilog module.
 
 [SKILL.md](SKILL.md) describes the workflow. The [naming reference](references/naming.md)
 covers register stages, instance connections, and the example wiring.
-
-## Reference Example
-
-[pad_monitor_top](examples/pad_monitor_top.sv) connects a five-cycle pad delay,
-a two-stage synchronizer, and an event capture bridge. The example uses one
-power domain and two clocks, 1 MHz and 25 MHz. The top-level waveform shows
-the edge pulse, the delayed level, and the synchronized level.
-
-```mermaid
-flowchart LR
-    Pad["pad_a"] --> Monitor["Pad monitor"]
-    Monitor --> Pulse["pad_a_pos"]
-    Monitor -->|"pad_a_lvl_1m"| Sync["Two-stage synchronizer"]
-    Sync --> Level["pad_a_lvl_25m"]
-```
-
-Run the example through lint from the repository root:
-
-```sh
-verilator --lint-only -Wall -f examples/rtl.f
-```
