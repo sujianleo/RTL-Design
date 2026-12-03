@@ -1,39 +1,31 @@
-<h1 align="center">RTL Design</h1>
-
-```text
-          .-------------------------------.
-    D o---| D                           Q |---o Q
-          |      R T L   D E S I G N      |
-  CLK o---|>                              |
-          '-------------------------------'
-```
+<h1 align="center">
+  <img src="assets/rtl-design-banner.png" alt="RTL Design" width="960">
+</h1>
 
 <p align="center"><strong>RTL 是用文字绘制电路</strong></p>
 
 <p align="center">
-  <a href="#use">Use</a> ·
-  <a href="references/naming.md">Naming</a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="SKILL.md">Design guide</a> ·
+  <a href="references/naming.md">Naming rules</a>
 </p>
 
 `rtl-design` is a Codex skill for designing, debugging, reviewing, and
-refactoring synthesizable SystemVerilog RTL. It favors readable code that
-shows combinational paths, register stages, state ownership, and module wiring.
+refactoring synthesizable SystemVerilog. It keeps signal paths, register stages,
+state ownership, and module connections visible in the code.
 
-## Covers
-
-- FSMs, counters, pipelines, and protocol control
-- Ready/valid and request/acknowledge handshakes
-- CDC, RDC, synchronizers, and asynchronous FIFOs
-- CSR, IRQ, reset, sticky status, and power-domain naming
-- Behavior-preserving naming, section, and wiring cleanup
-
-## Use
-
-Invoke the skill when working on SystemVerilog RTL:
+## Quick start
 
 ```text
 Use $rtl-design to review this SystemVerilog module.
 ```
 
-[SKILL.md](SKILL.md) describes the workflow. The [naming reference](references/naming.md)
-covers register stages, instance connections, and the example wiring.
+## Scope
+
+| Area | Design patterns |
+| --- | --- |
+| Control and datapath | FSMs, counters, pipelines, and protocol control |
+| Interfaces | Ready/valid and request/acknowledge handshakes |
+| Clock and reset crossings | CDC, RDC, synchronizers, and asynchronous FIFOs |
+| Status, reset, and power domains | CSR, IRQ, reset, sticky status, and power-domain naming |
+| Behavior-preserving refactoring | Signal naming, section layout, and module wiring |
